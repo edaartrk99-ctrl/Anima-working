@@ -7,7 +7,7 @@ import BottomNav from "../components/BottomNav";
 import { CORE_EMOTIONS, getCoreEmotion } from "../lib/emotions";
 import { getStrategiesFor } from "../lib/copingStrategies";
 import { saveEntry, updateEntry } from "../lib/storage";
-import { getRandomMessage, WHEEL_MESSAGES, INTENSITY_MESSAGES, EXPRESSION_MESSAGES, COPING_MESSAGES, COMPLETION_MESSAGES } from "../lib/warmMessages";
+import { getRandomMessage, WHEEL_MESSAGES, INTENSITY_MESSAGES, EXPRESSION_MESSAGES, COPING_MESSAGES, COMPLETION_MESSAGES, SCIENTIFIC_RESOURCES, WRITING_GUIDE } from "../lib/warmMessages";
 
 const INTENSITY_LABELS = ["Hafif", "Orta", "Belirgin", "Yoğun"];
 
@@ -22,6 +22,7 @@ export default function Home() {
   const [releaseMode, setReleaseMode] = useState("burn");
   const [savedId, setSavedId] = useState(null);
   const [showResearch, setShowResearch] = useState(false);
+  const [showWriteGuide, setShowWriteGuide] = useState(false);
 
   const core = coreId ? getCoreEmotion(coreId) : null;
 
@@ -315,6 +316,74 @@ export default function Home() {
           <p style={{ color: "var(--ink-soft)", fontSize: 14, marginBottom: 18, lineHeight: 1.6 }}>
             Kimse okumayacak, sadece senin için.
           </p>
+
+          <div
+            className="card"
+            style={{
+              padding: 18,
+              marginBottom: 18,
+              background: "#F9F6F0",
+              border: `1px solid ${core.color}20`,
+              cursor: "pointer",
+              transition: "all 0.3s ease",
+            }}
+            onClick={() => setShowWriteGuide(!showWriteGuide)}
+          >
+            <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+              <p style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", margin: 0 }}>
+                💡 Neden yazmalıyım?
+              </p>
+              <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>
+                {showWriteGuide ? "▼" : "▶"}
+              </span>
+            </div>
+
+            {showWriteGuide && (
+              <div style={{ marginTop: 14, paddingTop: 14, borderTop: `1px solid ${core.color}20` }}>
+                <div style={{ marginBottom: 16 }}>
+                  <p style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-soft)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 10 }}>
+                    Yazmanın Faydaları
+                  </p>
+                  {WRITING_GUIDE.benefits.map((benefit, i) => (
+                    <p key={i} style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.6, marginBottom: 6 }}>
+                      {benefit}
+                    </p>
+                  ))}
+                </div>
+
+                <div style={{ marginBottom: 16 }}>
+                  <p style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-soft)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 10 }}>
+                    Yazma Rehberi
+                  </p>
+                  {WRITING_GUIDE.tips.map((tip, i) => (
+                    <p key={i} style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.6, marginBottom: 6 }}>
+                      {tip}
+                    </p>
+                  ))}
+                </div>
+
+                <div>
+                  <p style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-soft)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 10 }}>
+                    Bilimsel Kaynaklar
+                  </p>
+                  {Object.entries(SCIENTIFIC_RESOURCES).map(([key, resource]) => (
+                    <div key={key} style={{ marginBottom: 12, paddingBottom: 12, borderBottom: `1px solid ${core.color}10` }}>
+                      <p style={{ fontSize: 13.5, fontWeight: 600, color: "var(--ink)", margin: 0, marginBottom: 4 }}>
+                        📚 {resource.title}
+                      </p>
+                      <p style={{ fontSize: 12.5, color: "var(--ink)", margin: 0, marginBottom: 4 }}>
+                        <strong>{resource.author}</strong> ({resource.year})
+                      </p>
+                      <p style={{ fontSize: 12, color: "var(--ink-soft)", margin: 0, lineHeight: 1.5 }}>
+                        {resource.description}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           <textarea
             value={note}
             onChange={(e) => setNote(e.target.value)}
