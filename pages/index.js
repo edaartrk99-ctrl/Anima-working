@@ -226,10 +226,11 @@ export default function Home() {
 
       {step === "done" && core && (
         <div className="fade-up" style={{ textAlign: "center", paddingTop: 40 }}>
-          <div style={{ fontSize: 40, marginBottom: 12 }}>🌿</div>
+          <div style={{ fontSize: 44, marginBottom: 12 }}>{core.weather.icon}</div>
           <h1 style={{ fontSize: 22 }}>Bugün kendine zaman ayırdın.</h1>
           <p style={{ color: "var(--ink-soft)", fontSize: 14, marginTop: 8, marginBottom: 26 }}>
-            "{childLabel || core.label}" hissi kaydedildi.
+            "{childLabel || core.label}" hissi kaydedildi — bugünün havası:{" "}
+            {core.weather.label.toLowerCase()}.
           </p>
           <button className="btn btn-primary btn-block" onClick={resetAll}>
             Yeni bir duygu ekle
