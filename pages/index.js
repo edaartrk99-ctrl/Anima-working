@@ -7,6 +7,7 @@ import BottomNav from "../components/BottomNav";
 import { CORE_EMOTIONS, getCoreEmotion } from "../lib/emotions";
 import { getStrategiesFor } from "../lib/copingStrategies";
 import { saveEntry, updateEntry } from "../lib/storage";
+import { getRandomMessage, WHEEL_MESSAGES, INTENSITY_MESSAGES, EXPRESSION_MESSAGES, COPING_MESSAGES, COMPLETION_MESSAGES } from "../lib/warmMessages";
 
 const INTENSITY_LABELS = ["Hafif", "Orta", "Belirgin", "Yoğun"];
 
@@ -85,8 +86,11 @@ export default function Home() {
       {step === "wheel" && (
         <div className="fade-up">
           <h1 style={{ fontSize: 28, marginBottom: 8, fontWeight: 700 }}>Şu an ne hissediyorsun?</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 15, marginBottom: 24, lineHeight: 1.6 }}>
-            Bir renge dokun, ona en yakın hissi bul. Doğru ya da yanlış yok.
+          <p style={{ color: "var(--ink)", fontSize: 15, marginBottom: 6, lineHeight: 1.6, fontWeight: 500 }}>
+            {getRandomMessage(WHEEL_MESSAGES)}
+          </p>
+          <p style={{ color: "var(--ink-soft)", fontSize: 14, marginBottom: 24 }}>
+            Bir renge dokun, ona en yakın hissi bul.
           </p>
 
           <EmotionWheel selectedCoreId={coreId} onSelect={handleCoreSelect} />
@@ -184,9 +188,14 @@ export default function Home() {
 
       {step === "detail" && core && (
         <div className="fade-up">
-          <button className="btn btn-ghost" style={{ marginBottom: 20, padding: "10px 16px", fontSize: 14 }} onClick={() => setStep("intensity")}>
+          <button className="btn btn-ghost" style={{ marginBottom: 18, padding: "10px 16px", fontSize: 14 }} onClick={() => setStep("intensity")}>
             ← Geri
           </button>
+          <div style={{ padding: "14px 16px", background: "#FBF6EE", borderRadius: 16, marginBottom: 18, borderLeft: `4px solid ${core.color}` }}>
+            <p style={{ fontSize: 14, color: "var(--ink)", lineHeight: 1.6, margin: 0, fontWeight: 500 }}>
+              {INTENSITY_MESSAGES[intensity]}
+            </p>
+          </div>
           <div
             className="card"
             style={{
@@ -300,8 +309,11 @@ export default function Home() {
       {step === "express" && core && (
         <div className="fade-up">
           <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8 }}>Bu duyguyla ilgili aklından ne geçiyor?</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 14.5, marginTop: 0, marginBottom: 18, lineHeight: 1.6 }}>
-            İstersen birkaç cümle yaz — kimse okumayacak, sadece senin için.
+          <p style={{ color: "var(--ink)", fontSize: 14.5, marginTop: 0, marginBottom: 6, fontWeight: 500 }}>
+            {getRandomMessage(EXPRESSION_MESSAGES)}
+          </p>
+          <p style={{ color: "var(--ink-soft)", fontSize: 14, marginBottom: 18, lineHeight: 1.6 }}>
+            Kimse okumayacak, sadece senin için.
           </p>
           <textarea
             value={note}
@@ -360,8 +372,11 @@ export default function Home() {
       {step === "coping" && core && (
         <div className="fade-up">
           <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 6 }}>Şimdi ne yapabilirsin?</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 14.5, marginBottom: 20, lineHeight: 1.6 }}>
-            {core.label} hissi için literatürden esinlenen birkaç küçük adım:
+          <p style={{ color: "var(--ink)", fontSize: 14.5, marginBottom: 6, fontWeight: 500 }}>
+            {getRandomMessage(COPING_MESSAGES)}
+          </p>
+          <p style={{ color: "var(--ink-soft)", fontSize: 14, marginBottom: 20, lineHeight: 1.6 }}>
+            {core.label} hissi için literatürden esinlenen fikirler:
           </p>
           <CopingList strategies={getStrategiesFor(coreId)} color={core.color} />
           <button className="btn btn-primary btn-block" style={{ marginTop: 28, fontSize: 15 }} onClick={() => setStep("done")}>
@@ -375,11 +390,20 @@ export default function Home() {
           <div style={{ fontSize: 56, marginBottom: 16, lineHeight: 1, animation: "bounceSoft 2s ease-in-out infinite" }}>
             {core.weather.icon}
           </div>
-          <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8 }}>Bugün kendine zaman ayırdın.</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 15, marginTop: 0, marginBottom: 32, lineHeight: 1.7 }}>
-            "{childLabel || core.label}" hissi kaydedildi — bugünün havası:{" "}
-            <span style={{ color: "var(--ink)", fontWeight: 600 }}>{core.weather.label.toLowerCase()}</span>.
+          <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 12 }}>
+            {getRandomMessage(COMPLETION_MESSAGES)}
+          </h1>
+          <p style={{ color: "var(--ink-soft)", fontSize: 15, marginTop: 0, marginBottom: 8, lineHeight: 1.7 }}>
+            "{childLabel || core.label}" hissi kaydedildi.
           </p>
+          <p style={{ color: "var(--ink)", fontSize: 14, marginBottom: 32, lineHeight: 1.7, fontWeight: 500 }}>
+            Bugünün havası: <span style={{ fontWeight: 700 }}>{core.weather.label.toLowerCase()}</span> ☀️
+          </p>
+          <div style={{ padding: "16px", background: "#F9F6F0", borderRadius: 16, marginBottom: 28, borderLeft: `4px solid ${core.color}` }}>
+            <p style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.6, margin: 0 }}>
+              💙 Kendine zaman ayırdığın için teşekkür. Bu tutarlılık seni daha kendine yakın getirecek.
+            </p>
+          </div>
           <button className="btn btn-primary btn-block" style={{ fontSize: 15 }} onClick={resetAll}>
             Yeni bir duygu ekle
           </button>
