@@ -4,17 +4,19 @@ import EmotionWheel from "../components/EmotionWheel";
 import ReleaseAnimation from "../components/ReleaseAnimation";
 import CopingList from "../components/CopingList";
 import BottomNav from "../components/BottomNav";
-import { CORE_EMOTIONS, getCoreEmotion } from "../lib/emotions";
+import { CORE_EMOTIONS, getCoreEmotion, getEmotionsByEnergyAndValence } from "../lib/emotions";
 import { getStrategiesFor } from "../lib/copingStrategies";
 import { saveEntry, updateEntry } from "../lib/storage";
 import { getRandomMessage, WHEEL_MESSAGES, INTENSITY_MESSAGES, EXPRESSION_MESSAGES, COPING_MESSAGES, COMPLETION_MESSAGES, SCIENTIFIC_RESOURCES, WRITING_GUIDE } from "../lib/warmMessages";
 
 const INTENSITY_LABELS = ["Hafif", "Orta", "Belirgin", "Yoğun"];
 
-const STEPS = ["wheel", "intensity", "detail", "express", "release", "coping", "done"];
+const STEPS = ["query", "wheel", "intensity", "detail", "express", "release", "coping", "done"];
 
 export default function Home() {
-  const [step, setStep] = useState("wheel");
+  const [step, setStep] = useState("query");
+  const [queryEnergy, setQueryEnergy] = useState(null);
+  const [queryValence, setQueryValence] = useState(null);
   const [coreId, setCoreId] = useState(null);
   const [childId, setChildId] = useState(null);
   const [intensity, setIntensity] = useState(2);
@@ -37,7 +39,9 @@ export default function Home() {
   }, [core, childId]);
 
   function resetAll() {
-    setStep("wheel");
+    setStep("query");
+    setQueryEnergy(null);
+    setQueryValence(null);
     setCoreId(null);
     setChildId(null);
     setIntensity(2);
@@ -78,14 +82,140 @@ export default function Home() {
     setStep("release");
   }
 
+  function proceedFromQuery() {
+    if (queryEnergy && queryValence) {
+      setStep("wheel");
+    }
+  }
+
   return (
     <div className="page">
       <Head>
         <title>Anima — Şu an ne hissediyorsun?</title>
       </Head>
 
+      {step === "query" && (
+        <div className="fade-up">
+          <h1 style={{ fontSize: 28, marginBottom: 8, fontWeight: 700 }}>Şu an seni nasıl hissediyorsun?</h1>
+          <p style={{ color: "var(--ink)", fontSize: 15, marginBottom: 6, lineHeight: 1.6, fontWeight: 500 }}>
+            Duygunu bulman için birkaç adım atıyoruz. Şu iki soruya cevap ver:
+          </p>
+          <p style={{ color: "var(--ink-soft)", fontSize: 14, marginBottom: 28 }}>
+            Seninle en uygun duygular ortaya çıkacak.
+          </p>
+
+          {/* Energy Question */}
+          <div style={{ marginBottom: 28 }}>
+            <p style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 12 }}>
+              ⚡ Enerjin nasıl?
+            </p>
+            <div style={{ display: "flex", gap: 12 }}>
+              <button
+                className="btn"
+                style={{
+                  flex: 1,
+                  background: queryEnergy === "high" ? "var(--ink)" : "var(--bg-card)",
+                  color: queryEnergy === "high" ? "var(--bg)" : "var(--ink)",
+                  border: `1.5px solid var(--border)`,
+                  padding: "14px 22px",
+                  fontSize: 15,
+                  fontWeight: 600,
+                  borderRadius: 16,
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}
+                onClick={() => setQueryEnergy("high")}
+              >
+                🔥 Yüksek
+              </button>
+              <button
+                className="btn"
+                style={{
+                  flex: 1,
+                  background: queryEnergy === "low" ? "var(--ink)" : "var(--bg-card)",
+                  color: queryEnergy === "low" ? "var(--bg)" : "var(--ink)",
+                  border: `1.5px solid var(--border)`,
+                  padding: "14px 22px",
+                  fontSize: 15,
+                  fontWeight: 600,
+                  borderRadius: 16,
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}
+                onClick={() => setQueryEnergy("low")}
+              >
+                💤 Düşük
+              </button>
+            </div>
+          </div>
+
+          {/* Valence Question */}
+          <div style={{ marginBottom: 32 }}>
+            <p style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 12 }}>
+              🎨 Tonun nasıl?
+            </p>
+            <div style={{ display: "flex", gap: 12 }}>
+              <button
+                className="btn"
+                style={{
+                  flex: 1,
+                  background: queryValence === "positive" ? "#8BD17C" : "var(--bg-card)",
+                  color: queryValence === "positive" ? "#FFFFFF" : "var(--ink)",
+                  border: `1.5px solid var(--border)`,
+                  padding: "14px 22px",
+                  fontSize: 15,
+                  fontWeight: 600,
+                  borderRadius: 16,
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}
+                onClick={() => setQueryValence("positive")}
+              >
+                😊 Olumlu
+              </button>
+              <button
+                className="btn"
+                style={{
+                  flex: 1,
+                  background: queryValence === "negative" ? "#E85D5D" : "var(--bg-card)",
+                  color: queryValence === "negative" ? "#FFFFFF" : "var(--ink)",
+                  border: `1.5px solid var(--border)`,
+                  padding: "14px 22px",
+                  fontSize: 15,
+                  fontWeight: 600,
+                  borderRadius: 16,
+                  cursor: "pointer",
+                  transition: "all 0.2s ease",
+                }}
+                onClick={() => setQueryValence("negative")}
+              >
+                😔 Olumsuz
+              </button>
+            </div>
+          </div>
+
+          <button
+            className="btn btn-primary btn-block"
+            style={{ fontSize: 15 }}
+            onClick={proceedFromQuery}
+            disabled={!queryEnergy || !queryValence}
+            opacity={!queryEnergy || !queryValence ? 0.5 : 1}
+          >
+            Devam et →
+          </button>
+        </div>
+      )}
+
       {step === "wheel" && (
         <div className="fade-up">
+          <button
+            className="btn btn-ghost"
+            style={{ marginBottom: 18, padding: "10px 16px", fontSize: 14 }}
+            onClick={() => setStep("query")}
+          >
+            ← Geri
+          </button>
+
           <h1 style={{ fontSize: 28, marginBottom: 8, fontWeight: 700 }}>Şu an ne hissediyorsun?</h1>
           <p style={{ color: "var(--ink)", fontSize: 15, marginBottom: 6, lineHeight: 1.6, fontWeight: 500 }}>
             {getRandomMessage(WHEEL_MESSAGES)}
@@ -94,7 +224,43 @@ export default function Home() {
             Bir renge dokun, ona en yakın hissi bul.
           </p>
 
+          <div style={{ padding: "12px 16px", background: "#F9F6F0", borderRadius: 12, marginBottom: 24, fontSize: 13.5, color: "var(--ink)" }}>
+            {queryEnergy === "high" && queryValence === "positive" && "⚡💚 Yüksek enerji, olumlu duygular"}
+            {queryEnergy === "high" && queryValence === "negative" && "⚡💔 Yüksek enerji, olumsuz duygular"}
+            {queryEnergy === "low" && queryValence === "positive" && "💤💚 Düşük enerji, olumlu duygular"}
+            {queryEnergy === "low" && queryValence === "negative" && "💤💔 Düşük enerji, olumsuz duygular"}
+          </div>
+
           <EmotionWheel selectedCoreId={coreId} onSelect={handleCoreSelect} />
+
+          {/* Quick suggestions based on query */}
+          <div style={{ marginTop: 24, marginBottom: 20 }}>
+            <p style={{ fontSize: 13, color: "var(--ink-soft)", fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 12 }}>
+              💡 Sana uygun duygular
+            </p>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+              {getEmotionsByEnergyAndValence(queryEnergy, queryValence).map((e) => (
+                <button
+                  key={e.id}
+                  className="btn"
+                  style={{
+                    background: coreId === e.id ? e.color : e.colorSoft,
+                    color: coreId === e.id ? "#FFFFFF" : "var(--ink)",
+                    padding: "10px 16px",
+                    fontSize: 14,
+                    fontWeight: 600,
+                    border: `1.5px solid ${e.color}40`,
+                    cursor: "pointer",
+                    transition: "all 0.2s ease",
+                    borderRadius: 12,
+                  }}
+                  onClick={() => handleCoreSelect(e.id)}
+                >
+                  {e.label}
+                </button>
+              ))}
+            </div>
+          </div>
 
           {core && (
             <div className="fade-up" style={{ marginTop: 28 }}>
