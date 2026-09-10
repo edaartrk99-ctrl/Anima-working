@@ -10,7 +10,7 @@ import { saveEntry, updateEntry } from "../lib/storage";
 
 const INTENSITY_LABELS = ["Hafif", "Orta", "Belirgin", "Yoğun"];
 
-const STEPS = ["wheel", "intensity", "express", "release", "coping", "done"];
+const STEPS = ["wheel", "intensity", "detail", "express", "release", "coping", "done"];
 
 export default function Home() {
   const [step, setStep] = useState("wheel");
@@ -26,6 +26,11 @@ export default function Home() {
   const childLabel = useMemo(() => {
     if (!core || !childId) return null;
     return core.children.find((c) => c.id === childId)?.label;
+  }, [core, childId]);
+
+  const childDetail = useMemo(() => {
+    if (!core || !childId) return null;
+    return core.children.find((c) => c.id === childId);
   }, [core, childId]);
 
   function resetAll() {
@@ -57,7 +62,7 @@ export default function Home() {
       released: false,
     });
     setSavedId(entry.id);
-    setStep("express");
+    setStep("detail");
   }
 
   function skipExpression() {
@@ -172,6 +177,62 @@ export default function Home() {
 
           <button className="btn btn-primary btn-block" onClick={confirmIntensity}>
             Devam et
+          </button>
+        </div>
+      )}
+
+      {step === "detail" && core && (
+        <div className="fade-up">
+          <button className="btn btn-ghost" style={{ marginBottom: 20, padding: "10px 16px", fontSize: 14 }} onClick={() => setStep("intensity")}>
+            ← Geri
+          </button>
+          <div
+            className="card"
+            style={{
+              padding: 26,
+              marginBottom: 22,
+              background: core.colorSoft,
+              boxShadow: `0 8px 28px ${core.color}15`,
+              textAlign: "center",
+            }}
+          >
+            <div style={{ fontSize: 56, marginBottom: 16, lineHeight: 1 }}>
+              {childDetail?.emoji || core.weather.icon}
+            </div>
+            <h1 style={{ fontSize: 26, fontWeight: 700, marginBottom: 12 }}>
+              {childLabel || core.label}
+            </h1>
+            <p style={{ fontSize: 15, color: "var(--ink)", lineHeight: 1.7, marginBottom: 16 }}>
+              {childDetail?.meaning || core.description}
+            </p>
+            <div style={{ fontSize: 13, color: "var(--ink-soft)", fontStyle: "italic", padding: "12px 0", borderTop: `1px solid ${core.color}30`, borderBottom: `1px solid ${core.color}30` }}>
+              Yoğunluk: <strong>{["Hafif", "Orta", "Belirgin", "Yoğun"][intensity - 1]}</strong>
+            </div>
+          </div>
+
+          <p style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 16, textAlign: "center" }}>
+            Bunu şu an ne kadar yoğun hissediyorsun:
+          </p>
+          <div className="intensity-demo" style={{ display: "flex", gap: 10, marginBottom: 24 }}>
+            {[1, 2, 3, 4].map((lvl) => (
+              <div
+                key={lvl}
+                style={{
+                  flex: 1,
+                  height: 8,
+                  borderRadius: 4,
+                  background: lvl <= intensity ? core.color : "var(--border)",
+                  transition: "all 0.3s ease",
+                }}
+              />
+            ))}
+          </div>
+
+          <button className="btn btn-primary btn-block" style={{ fontSize: 15, marginBottom: 12 }} onClick={() => setStep("express")}>
+            Devam et
+          </button>
+          <button className="btn btn-ghost btn-block" style={{ fontSize: 15 }} onClick={() => setStep("coping")}>
+            Şimdi geç, önerilere bak
           </button>
         </div>
       )}
