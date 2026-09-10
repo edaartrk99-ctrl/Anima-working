@@ -20,6 +20,7 @@ export default function Home() {
   const [note, setNote] = useState("");
   const [releaseMode, setReleaseMode] = useState("burn");
   const [savedId, setSavedId] = useState(null);
+  const [showResearch, setShowResearch] = useState(false);
 
   const core = coreId ? getCoreEmotion(coreId) : null;
 
@@ -209,6 +210,65 @@ export default function Home() {
               Yoğunluk: <strong>{["Hafif", "Orta", "Belirgin", "Yoğun"][intensity - 1]}</strong>
             </div>
           </div>
+
+          {core.research && (
+            <div
+              className="card"
+              style={{
+                padding: 18,
+                marginBottom: 18,
+                background: "#F9F6F0",
+                border: `1px solid ${core.color}20`,
+                cursor: "pointer",
+                transition: "all 0.3s ease",
+              }}
+              onClick={() => setShowResearch(!showResearch)}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 12 }}>
+                <p style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", margin: 0 }}>
+                  🧠 Bilim neler söylüyor?
+                </p>
+                <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>
+                  {showResearch ? "▼" : "▶"}
+                </span>
+              </div>
+
+              {showResearch && (
+                <div style={{ marginTop: 14, paddingTop: 14, borderTop: `1px solid ${core.color}20` }}>
+                  <div style={{ marginBottom: 12 }}>
+                    <p style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-soft)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>
+                      Beyin Aktivitesi
+                    </p>
+                    <p style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.6 }}>
+                      {core.research.brain}
+                    </p>
+                  </div>
+
+                  <div style={{ marginBottom: 12 }}>
+                    <p style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-soft)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 6 }}>
+                      Bilimsel Açıklama
+                    </p>
+                    <p style={{ fontSize: 13.5, color: "var(--ink)", lineHeight: 1.6 }}>
+                      {core.research.science}
+                    </p>
+                  </div>
+
+                  {core.research.references && core.research.references.length > 0 && (
+                    <div>
+                      <p style={{ fontSize: 12, fontWeight: 600, color: "var(--ink-soft)", textTransform: "uppercase", letterSpacing: "0.5px", marginBottom: 8 }}>
+                        Referanslar
+                      </p>
+                      {core.research.references.map((ref, i) => (
+                        <p key={i} style={{ fontSize: 12, color: "var(--ink-soft)", lineHeight: 1.6, marginBottom: 6 }}>
+                          • {ref}
+                        </p>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
 
           <p style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 16, textAlign: "center" }}>
             Bunu şu an ne kadar yoğun hissediyorsun:
