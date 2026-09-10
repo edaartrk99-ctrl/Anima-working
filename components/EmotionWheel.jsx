@@ -37,30 +37,44 @@ export default function EmotionWheel({ selectedCoreId, onSelect }) {
       height="100%"
       style={{ maxWidth: 340, margin: "0 auto", display: "block", overflow: "visible" }}
     >
+      <defs>
+        <filter id="wheelShadow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+          <feOffset dx="0" dy="2" result="offsetblur" />
+          <feComponentTransfer>
+            <feFuncA type="linear" slope="0.08" />
+          </feComponentTransfer>
+          <feMerge>
+            <feMergeNode />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
+      </defs>
       {CORE_EMOTIONS.map((core, i) => {
         const start = i * step + GAP / 2;
         const end = (i + 1) * step - GAP / 2;
         const mid = (start + end) / 2;
         const isSelected = selectedCoreId === core.id;
-        const dir = polar(0, 0, isSelected ? 8 : 0, mid);
+        const dir = polar(0, 0, isSelected ? 10 : 0, mid);
         return (
-          <path
-            key={core.id}
-            d={slicePath(start, end)}
-            fill={core.color}
-            opacity={selectedCoreId && !isSelected ? 0.45 : 1}
-            style={{
-              cursor: "pointer",
-              transform: `translate(${dir.x}px, ${dir.y}px)`,
-              transition: "transform 0.25s ease, opacity 0.25s ease",
-            }}
-            onClick={() => onSelect(core.id)}
-          >
-            <title>{core.label}</title>
-          </path>
+          <g key={core.id}>
+            <path
+              d={slicePath(start, end)}
+              fill={core.color}
+              opacity={selectedCoreId && !isSelected ? 0.4 : 1}
+              style={{
+                cursor: "pointer",
+                transform: `translate(${dir.x}px, ${dir.y}px)`,
+                transition: "transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease",
+                filter: "url(#wheelShadow)",
+              }}
+              onClick={() => onSelect(core.id)}
+            >
+              <title>{core.label}</title>
+            </path>
+          </g>
         );
       })}
-      {/* dilim etiketleri */}
       {CORE_EMOTIONS.map((core, i) => {
         const start = i * step;
         const end = (i + 1) * step;
@@ -76,13 +90,13 @@ export default function EmotionWheel({ selectedCoreId, onSelect }) {
             fontSize="11.5"
             fontWeight="600"
             fill="#2B2620"
-            style={{ pointerEvents: "none", fontFamily: "'DM Sans', sans-serif" }}
+            style={{ pointerEvents: "none", fontFamily: "'DM Sans', sans-serif", letterSpacing: "0.2px" }}
           >
             {core.label}
           </text>
         );
       })}
-      <circle cx={CX} cy={CY} r={R_INNER - 4} fill="#FFFFFF" />
+      <circle cx={CX} cy={CY} r={R_INNER - 4} fill="#FFFFFF" style={{ boxShadow: "0 4px 16px rgba(43, 38, 32, 0.1)" }} />
     </svg>
   );
 }

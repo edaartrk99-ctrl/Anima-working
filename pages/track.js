@@ -58,8 +58,8 @@ export default function Track() {
         <title>Anima — Duygusal hava durumun</title>
       </Head>
 
-      <h1 style={{ fontSize: 24, marginBottom: 4 }}>Duygusal hava durumun</h1>
-      <p style={{ color: "var(--ink-soft)", fontSize: 13.5, marginBottom: 20 }}>
+      <h1 style={{ fontSize: 28, fontWeight: 700, marginBottom: 6 }}>Duygusal hava durumun</h1>
+      <p style={{ color: "var(--ink-soft)", fontSize: 15, marginBottom: 24, lineHeight: 1.6 }}>
         Duyguları, içinden geçen hava koşulları gibi izle.
       </p>
 
@@ -67,41 +67,43 @@ export default function Track() {
         <div
           className="card fade-up"
           style={{
-            padding: 22,
-            marginBottom: 18,
+            padding: 26,
+            marginBottom: 22,
             background: `linear-gradient(160deg, ${story.colorSoft} 0%, #FFFFFF 75%)`,
+            boxShadow: `0 8px 28px ${story.color}15`,
+            border: `1px solid ${story.color}20`,
           }}
         >
-          <div style={{ display: "flex", alignItems: "center", gap: 14, marginBottom: 14 }}>
-            <div style={{ fontSize: 44, lineHeight: 1 }}>{story.icon}</div>
-            <div>
-              <p style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 2 }}>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 16 }}>
+            <div style={{ fontSize: 50, lineHeight: 1 }}>{story.icon}</div>
+            <div style={{ flex: 1 }}>
+              <p style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 4, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px" }}>
                 Bu haftanın genel havası
               </p>
-              <h2 style={{ fontSize: 20 }}>{story.label}</h2>
+              <h2 style={{ fontSize: 22, fontWeight: 700 }}>{story.label}</h2>
             </div>
           </div>
           {story.lines.map((line, i) => (
-            <p key={i} style={{ fontSize: 14, lineHeight: 1.6, marginTop: 6 }}>
+            <p key={i} style={{ fontSize: 14.5, lineHeight: 1.7, marginTop: i === 0 ? 12 : 8, color: "var(--ink)" }}>
               {line}
             </p>
           ))}
         </div>
       ) : (
-        <div className="card fade-up" style={{ padding: 24, textAlign: "center", marginBottom: 18 }}>
-          <div style={{ fontSize: 34, marginBottom: 10 }}>🌥️</div>
-          <p style={{ fontSize: 14, color: "var(--ink-soft)", lineHeight: 1.6 }}>
+        <div className="card fade-up" style={{ padding: 28, textAlign: "center", marginBottom: 22, background: "linear-gradient(135deg, #F4EEE2 0%, #FFFFFF 100%)" }}>
+          <div style={{ fontSize: 42, marginBottom: 14 }}>🌥️</div>
+          <p style={{ fontSize: 15, color: "var(--ink-soft)", lineHeight: 1.7 }}>
             Henüz hava raporu yok. Ana sayfadan bugün nasıl hissettiğini işaretlediğinde,
             haftanın havası burada oluşmaya başlayacak.
           </p>
         </div>
       )}
 
-      <div className="card" style={{ padding: "18px 14px", marginBottom: 26 }}>
-        <p style={{ fontSize: 12, color: "var(--ink-soft)", marginBottom: 14, paddingLeft: 4 }}>
+      <div className="card" style={{ padding: "20px 16px", marginBottom: 28 }}>
+        <p style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 16, paddingLeft: 4, fontWeight: 600, textTransform: "uppercase", letterSpacing: "0.5px" }}>
           Son 7 gün
         </p>
-        <div style={{ display: "flex", justifyContent: "space-between", gap: 2 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", gap: 6 }}>
           {week.map((day) => {
             const w = dayWeather(grouped[day] || []);
             const isToday = day === new Date().toISOString().slice(0, 10);
@@ -113,15 +115,17 @@ export default function Track() {
                   display: "flex",
                   flexDirection: "column",
                   alignItems: "center",
-                  gap: 6,
-                  padding: "8px 0",
-                  borderRadius: 14,
+                  gap: 8,
+                  padding: "12px 8px",
+                  borderRadius: 16,
                   background: w ? w.core.colorSoft : "transparent",
-                  border: isToday ? "1.5px solid var(--border)" : "1.5px solid transparent",
+                  border: isToday ? `2px solid ${w ? w.core.color : "var(--border)"}` : "1.5px solid transparent",
+                  boxShadow: isToday && w ? `0 4px 12px ${w.core.color}20` : "none",
+                  transition: "all 0.3s ease",
                 }}
               >
-                <span style={{ fontSize: 20, opacity: w ? 1 : 0.25 }}>{w ? w.icon : "·"}</span>
-                <span style={{ fontSize: 10, color: "var(--ink-soft)" }}>
+                <span style={{ fontSize: 24, opacity: w ? 1 : 0.2 }}>{w ? w.icon : "·"}</span>
+                <span style={{ fontSize: 11, color: "var(--ink-soft)", fontWeight: 600 }}>
                   {new Date(day).toLocaleDateString("tr-TR", { weekday: "short" })}
                 </span>
               </div>
@@ -133,19 +137,21 @@ export default function Track() {
       {days.map((day) => {
         const w = dayWeather(grouped[day]);
         return (
-          <div key={day} style={{ marginBottom: 22 }}>
+          <div key={day} style={{ marginBottom: 26 }}>
             <h2
               style={{
-                fontSize: 14,
+                fontSize: 15,
                 color: "var(--ink-soft)",
-                fontWeight: 600,
-                marginBottom: 10,
+                fontWeight: 700,
+                marginBottom: 12,
                 display: "flex",
                 alignItems: "center",
-                gap: 6,
+                gap: 8,
+                textTransform: "uppercase",
+                letterSpacing: "0.5px",
               }}
             >
-              <span>{w?.icon}</span>
+              <span style={{ fontSize: 22 }}>{w?.icon}</span>
               {dayLabel(day)}
             </h2>
             <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
@@ -156,39 +162,41 @@ export default function Track() {
                   <div
                     key={e.id}
                     className="card"
-                    style={{ padding: "14px 16px", display: "flex", alignItems: "center", gap: 12 }}
+                    style={{ padding: "16px 18px", display: "flex", alignItems: "center", gap: 14, boxShadow: "var(--shadow)" }}
                   >
                     <div
                       style={{
-                        width: 36,
-                        height: 36,
+                        width: 44,
+                        height: 44,
                         borderRadius: "50%",
                         background: core?.colorSoft,
                         flexShrink: 0,
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
-                        fontSize: 17,
+                        fontSize: 20,
+                        boxShadow: `0 4px 12px ${core?.color}20`,
                       }}
                     >
                       {core?.weather.icon}
                     </div>
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <div style={{ display: "flex", justifyContent: "space-between", gap: 8 }}>
-                        <span style={{ fontWeight: 600, fontSize: 14.5 }}>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "center" }}>
+                        <span style={{ fontWeight: 700, fontSize: 15 }}>
                           {label} {e.released && <span title="Dışsallaştırıldı">🕊️</span>}
                         </span>
-                        <span style={{ fontSize: 12, color: "var(--ink-soft)" }}>{timeLabel(e.date)}</span>
+                        <span style={{ fontSize: 12.5, color: "var(--ink-soft)", whiteSpace: "nowrap" }}>{timeLabel(e.date)}</span>
                       </div>
-                      <div style={{ display: "flex", gap: 3, marginTop: 5 }}>
+                      <div style={{ display: "flex", gap: 4, marginTop: 8 }}>
                         {[1, 2, 3, 4].map((lvl) => (
                           <div
                             key={lvl}
                             style={{
-                              width: 16,
-                              height: 4,
-                              borderRadius: 2,
+                              width: 18,
+                              height: 5,
+                              borderRadius: 2.5,
                               background: lvl <= e.intensity ? core?.color : "var(--border)",
+                              transition: "all 0.3s ease",
                             }}
                           />
                         ))}
@@ -197,7 +205,9 @@ export default function Track() {
                     <button
                       onClick={() => handleDelete(e.id)}
                       aria-label="Kaydı sil"
-                      style={{ color: "var(--ink-soft)", fontSize: 16, padding: 4 }}
+                      style={{ color: "var(--ink-soft)", fontSize: 20, padding: 6, cursor: "pointer", transition: "color 0.2s ease" }}
+                      onMouseOver={(e) => (e.target.style.color = "var(--ink)")}
+                      onMouseOut={(e) => (e.target.style.color = "var(--ink-soft)")}
                     >
                       ×
                     </button>
@@ -209,15 +219,15 @@ export default function Track() {
         );
       })}
 
-      <div className="card" style={{ padding: 18, background: "#F4EEE2", marginBottom: 8 }}>
-        <h2 style={{ fontSize: 14.5 }}>Neden hava durumu?</h2>
-        <p style={{ fontSize: 13, marginTop: 8, lineHeight: 1.6 }}>
+      <div className="card" style={{ padding: 22, background: "linear-gradient(135deg, #F4EEE2 0%, #F9F4EB 100%)", marginBottom: 12, borderLeft: "5px solid #E85D5D" }}>
+        <h2 style={{ fontSize: 16, fontWeight: 700, marginBottom: 10 }}>Neden hava durumu?</h2>
+        <p style={{ fontSize: 14, marginTop: 0, lineHeight: 1.7, color: "var(--ink)" }}>
           Farkındalık pratiğinde bilinen bir egzersiz var: duygunu, sanki hava
           raporu verir gibi tarif etmek. Amaç, duyguyu "ben buyum" diye
           sahiplenmek yerine "içimden geçen hava bu" diye gözlemleyebilmek.
-          Hava değişir; sen kalırsın.
+          <span style={{ fontWeight: 600 }}> Hava değişir; sen kalırsın.</span>
         </p>
-        <p style={{ fontSize: 11.5, marginTop: 8, color: "var(--ink-soft)", fontStyle: "italic" }}>
+        <p style={{ fontSize: 12.5, marginTop: 10, color: "var(--ink-soft)", fontStyle: "italic" }}>
           Dayanak: mindfulness "weather report" egzersizi (Kabat-Zinn) ve ACT'teki
           gözlemleyen benlik kavramı.
         </p>

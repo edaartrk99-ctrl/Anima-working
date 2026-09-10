@@ -14,7 +14,7 @@ function Head({ fill = "#F4EEE2", children }) {
 
 export default function EmotionFigure({ stage, color = "#E85D5D" }) {
   return (
-    <svg viewBox="0 0 140 150" width="128" height="138" style={{ display: "block", margin: "0 auto" }}>
+    <svg viewBox="0 0 140 150" width="128" height="138" style={{ display: "block", margin: "0 auto", filter: "drop-shadow(0 4px 12px rgba(43, 38, 32, 0.08))" }}>
       {stage === "trigger" && (
         <>
           <g style={{ transformOrigin: "108px 34px", animation: "pop 1.4s ease-in-out infinite" }}>

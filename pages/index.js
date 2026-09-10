@@ -78,27 +78,27 @@ export default function Home() {
 
       {step === "wheel" && (
         <div className="fade-up">
-          <h1 style={{ fontSize: 26, marginBottom: 6 }}>Şu an ne hissediyorsun?</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 14.5, marginBottom: 20 }}>
+          <h1 style={{ fontSize: 28, marginBottom: 8, fontWeight: 700 }}>Şu an ne hissediyorsun?</h1>
+          <p style={{ color: "var(--ink-soft)", fontSize: 15, marginBottom: 24, lineHeight: 1.6 }}>
             Bir renge dokun, ona en yakın hissi bul. Doğru ya da yanlış yok.
           </p>
 
           <EmotionWheel selectedCoreId={coreId} onSelect={handleCoreSelect} />
 
           {core && (
-            <div className="fade-up" style={{ marginTop: 22 }}>
+            <div className="fade-up" style={{ marginTop: 28 }}>
               <div
                 className="card"
-                style={{ padding: 16, marginBottom: 16, background: core.colorSoft }}
+                style={{ padding: 18, marginBottom: 18, background: core.colorSoft, boxShadow: `0 4px 16px ${core.color}20` }}
               >
-                <h2 style={{ fontSize: 18 }}>{core.label}</h2>
-                <p style={{ fontSize: 13.5, marginTop: 4, color: "var(--ink)" }}>{core.description}</p>
+                <h2 style={{ fontSize: 19, fontWeight: 700 }}>{core.label}</h2>
+                <p style={{ fontSize: 14, marginTop: 6, lineHeight: 1.6, color: "var(--ink)" }}>{core.description}</p>
               </div>
 
-              <p style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 10 }}>
+              <p style={{ fontSize: 13.5, color: "var(--ink-soft)", marginBottom: 12, fontWeight: 500 }}>
                 Daha yakın bir kelime var mı?
               </p>
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 18 }}>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginBottom: 20 }}>
                 {core.children.map((c) => (
                   <button
                     key={c.id}
@@ -106,9 +106,20 @@ export default function Home() {
                     style={{
                       background: core.colorSoft,
                       color: "var(--ink)",
-                      padding: "9px 14px",
-                      fontSize: 13.5,
-                      fontWeight: 500,
+                      padding: "10px 16px",
+                      fontSize: 14,
+                      fontWeight: 600,
+                      border: `1.5px solid ${core.color}20`,
+                      cursor: "pointer",
+                      transition: "all 0.2s ease",
+                    }}
+                    onMouseOver={(e) => {
+                      e.target.style.background = core.color;
+                      e.target.style.color = "#FFFFFF";
+                    }}
+                    onMouseOut={(e) => {
+                      e.target.style.background = core.colorSoft;
+                      e.target.style.color = "var(--ink)";
                     }}
                     onClick={() => proceedToIntensity(c.id)}
                   >
@@ -127,31 +138,35 @@ export default function Home() {
 
       {step === "intensity" && core && (
         <div className="fade-up">
-          <button className="btn-ghost btn" style={{ marginBottom: 18, padding: "8px 14px", fontSize: 13 }} onClick={() => setStep("wheel")}>
+          <button className="btn btn-ghost" style={{ marginBottom: 20, padding: "10px 16px", fontSize: 14 }} onClick={() => setStep("wheel")}>
             ← Geri
           </button>
-          <h1 style={{ fontSize: 24 }}>{childLabel || core.label}</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 14.5, marginTop: 6, marginBottom: 26 }}>
+          <h1 style={{ fontSize: 26, fontWeight: 700, marginBottom: 8 }}>{childLabel || core.label}</h1>
+          <p style={{ color: "var(--ink-soft)", fontSize: 15, marginTop: 0, marginBottom: 28, lineHeight: 1.6 }}>
             Bunu ne kadar yoğun hissediyorsun?
           </p>
 
-          <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+          <div style={{ display: "flex", gap: 10, marginBottom: 12 }}>
             {[1, 2, 3, 4].map((lvl) => (
               <button
                 key={lvl}
                 onClick={() => setIntensity(lvl)}
                 style={{
                   flex: 1,
-                  height: 56,
-                  borderRadius: 16,
+                  height: 60,
+                  borderRadius: 18,
                   background: intensity === lvl ? core.color : core.colorSoft,
-                  transition: "background 0.2s ease, transform 0.15s ease",
-                  transform: intensity === lvl ? "scale(1.04)" : "scale(1)",
+                  cursor: "pointer",
+                  border: "none",
+                  transition: "all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1)",
+                  transform: intensity === lvl ? "scale(1.05)" : "scale(1)",
+                  boxShadow: intensity === lvl ? `0 8px 20px ${core.color}30` : "var(--shadow-sm)",
+                  opacity: intensity === lvl ? 1 : 0.6,
                 }}
               />
             ))}
           </div>
-          <p style={{ textAlign: "center", fontSize: 13.5, color: "var(--ink-soft)", marginBottom: 30 }}>
+          <p style={{ textAlign: "center", fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 32 }}>
             {INTENSITY_LABELS[intensity - 1]}
           </p>
 
@@ -163,8 +178,8 @@ export default function Home() {
 
       {step === "express" && core && (
         <div className="fade-up">
-          <h1 style={{ fontSize: 22 }}>Bu duyguyla ilgili aklından ne geçiyor?</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 13.5, marginTop: 6, marginBottom: 16 }}>
+          <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8 }}>Bu duyguyla ilgili aklından ne geçiyor?</h1>
+          <p style={{ color: "var(--ink-soft)", fontSize: 14.5, marginTop: 0, marginBottom: 18, lineHeight: 1.6 }}>
             İstersen birkaç cümle yaz — kimse okumayacak, sadece senin için.
           </p>
           <textarea
@@ -174,34 +189,44 @@ export default function Home() {
             rows={6}
             style={{
               width: "100%",
-              borderRadius: 16,
+              borderRadius: 18,
               border: "1.5px solid var(--border)",
-              padding: 14,
-              fontSize: 14.5,
+              padding: 16,
+              fontSize: 15,
               fontFamily: "inherit",
               resize: "vertical",
               background: "var(--bg-card)",
-              marginBottom: 18,
+              marginBottom: 20,
+              boxShadow: "var(--shadow-sm)",
+              transition: "box-shadow 0.3s ease, border-color 0.3s ease",
+            }}
+            onFocus={(e) => {
+              e.target.style.boxShadow = "var(--shadow)";
+              e.target.style.borderColor = "var(--ink-soft)";
+            }}
+            onBlur={(e) => {
+              e.target.style.boxShadow = "var(--shadow-sm)";
+              e.target.style.borderColor = "var(--border)";
             }}
           />
 
           {note.trim() ? (
             <>
-              <p style={{ fontSize: 13, color: "var(--ink-soft)", marginBottom: 10 }}>
+              <p style={{ fontSize: 14, fontWeight: 600, color: "var(--ink)", marginBottom: 14 }}>
                 Yazdıklarınla ne yapmak istersin?
               </p>
-              <div style={{ display: "flex", gap: 10, marginBottom: 12 }}>
-                <button className="btn btn-primary" style={{ flex: 1 }} onClick={() => startRelease("burn")}>
+              <div style={{ display: "flex", gap: 12, marginBottom: 14 }}>
+                <button className="btn btn-primary" style={{ flex: 1, fontSize: 15 }} onClick={() => startRelease("burn")}>
                   🔥 Yak, bırak
                 </button>
-                <button className="btn btn-ghost" style={{ flex: 1 }} onClick={() => startRelease("release")}>
+                <button className="btn btn-ghost" style={{ flex: 1, fontSize: 15 }} onClick={() => startRelease("release")}>
                   🕊️ Bırak, uçur
                 </button>
               </div>
             </>
           ) : null}
 
-          <button className="btn btn-ghost btn-block" onClick={skipExpression}>
+          <button className="btn btn-ghost btn-block" style={{ fontSize: 15 }} onClick={skipExpression}>
             Şimdi geç, önerilere bak
           </button>
         </div>
@@ -213,26 +238,28 @@ export default function Home() {
 
       {step === "coping" && core && (
         <div className="fade-up">
-          <h1 style={{ fontSize: 22, marginBottom: 4 }}>Şimdi ne yapabilirsin?</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 13.5, marginBottom: 18 }}>
+          <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 6 }}>Şimdi ne yapabilirsin?</h1>
+          <p style={{ color: "var(--ink-soft)", fontSize: 14.5, marginBottom: 20, lineHeight: 1.6 }}>
             {core.label} hissi için literatürden esinlenen birkaç küçük adım:
           </p>
           <CopingList strategies={getStrategiesFor(coreId)} color={core.color} />
-          <button className="btn btn-primary btn-block" style={{ marginTop: 22 }} onClick={() => setStep("done")}>
+          <button className="btn btn-primary btn-block" style={{ marginTop: 28, fontSize: 15 }} onClick={() => setStep("done")}>
             Tamamdır, bitir
           </button>
         </div>
       )}
 
       {step === "done" && core && (
-        <div className="fade-up" style={{ textAlign: "center", paddingTop: 40 }}>
-          <div style={{ fontSize: 44, marginBottom: 12 }}>{core.weather.icon}</div>
-          <h1 style={{ fontSize: 22 }}>Bugün kendine zaman ayırdın.</h1>
-          <p style={{ color: "var(--ink-soft)", fontSize: 14, marginTop: 8, marginBottom: 26 }}>
+        <div className="fade-up" style={{ textAlign: "center", paddingTop: 48 }}>
+          <div style={{ fontSize: 56, marginBottom: 16, lineHeight: 1, animation: "bounceSoft 2s ease-in-out infinite" }}>
+            {core.weather.icon}
+          </div>
+          <h1 style={{ fontSize: 24, fontWeight: 700, marginBottom: 8 }}>Bugün kendine zaman ayırdın.</h1>
+          <p style={{ color: "var(--ink-soft)", fontSize: 15, marginTop: 0, marginBottom: 32, lineHeight: 1.7 }}>
             "{childLabel || core.label}" hissi kaydedildi — bugünün havası:{" "}
-            {core.weather.label.toLowerCase()}.
+            <span style={{ color: "var(--ink)", fontWeight: 600 }}>{core.weather.label.toLowerCase()}</span>.
           </p>
-          <button className="btn btn-primary btn-block" onClick={resetAll}>
+          <button className="btn btn-primary btn-block" style={{ fontSize: 15 }} onClick={resetAll}>
             Yeni bir duygu ekle
           </button>
         </div>
