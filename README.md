@@ -1,12 +1,23 @@
-# 🚀 ANIMA — Vercel'e Hazır Paket
+# Anima — Duygu Çarkı
 
-Bu klasör **doğrudan Vercel'e deploy edilebilir.**
+Duygularını isimlendirmekte zorlanan kişiler için tasarlanmış, basit ve
+keyifli bir duygu takip uygulaması. "How We Feel" uygulamasından ilham alır,
+psikolojide kullanılan duygu çarkı (Plutchik) mantığıyla çalışır.
 
----
+## Özellikler
 
-## 📱 Hızlı Başlangıç
+- **Duygu çarkı** — renkli, kategorilere ayrılmış interaktif çark ile
+  "şu an ne hissediyorsun?" sorusuna kolay bir cevap bulma
+- **Dışsallaştırma** — hissettiğini yazıp "yakma / bırakma" animasyonuyla
+  sembolik olarak bırakma (expressive writing tekniğine dayanır)
+- **Başa çıkma önerileri** — her duygu ailesi için literatüre dayalı
+  (CBT, ACT, DBT, grounding, öz-şefkat vb.) somut, kısa öneriler
+- **Takip** — gün içi ve haftalık duygu geçmişi, renk kodlu, cihazda
+  (localStorage) saklanır
+- **Öğren** — duyguların nasıl oluştuğunu anlatan, animasyonlu figürlerle
+  desteklenmiş kısa eğitici sayfa
 
-### Lokal Test (Opsiyonel)
+## Yerelde çalıştırma
 
 ```bash
 npm install
@@ -15,33 +26,13 @@ npm run dev
 
 Tarayıcıda: `http://localhost:3000`
 
----
+## Vercel'e deploy
 
-### Vercel'e Deploy
+Bu proje doğrudan Vercel'e deploy edilebilir; ek bir API anahtarı ya da
+backend gerektirmez (tüm veri cihazda saklanır).
 
-1. GitHub'a push et:
 ```bash
-git init
-git add .
-git commit -m "Anima - Ready to deploy"
-git remote add origin https://github.com/YOUR_USERNAME/anima-app.git
 git push -u origin main
 ```
 
-2. Vercel.com → New Project → anima-app seç
-
-3. Environment Variable ekle:
-   - Key: `ANTHROPIC_API_KEY`
-   - Value: Senin API key'i
-
-4. Deploy!
-
----
-
-## ✅ Bitti!
-
-URL'nin Vercel'den geliyor, aç ve test et! 🎉
-
----
-
-**Sorun olursa:** Logs'u kontrol et (Vercel Dashboard → Deployments → Logs)
+Vercel.com → New Project → bu repoyu seç → Deploy.

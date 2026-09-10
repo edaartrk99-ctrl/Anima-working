@@ -1,0 +1,78 @@
+import Head from "next/head";
+import BottomNav from "../components/BottomNav";
+import EmotionFigure from "../components/EmotionFigure";
+
+const STAGES = [
+  {
+    stage: "trigger",
+    title: "1. Bir şey olur",
+    text:
+      "Dışarıdan (birinin sözü, bir haber) ya da içeriden (bir anı, bir düşünce) bir tetikleyici belirir. Duygular boşlukta doğmaz — hep bir şeye tepkidir.",
+  },
+  {
+    stage: "body",
+    title: "2. Bedenin önce tepki verir",
+    text:
+      "Kalp hızlanır, nefes değişir, kaslar gerilir. Bu, bilinçli düşünceden bile önce olur — sinir sistemi otomatik devreye girer.",
+  },
+  {
+    stage: "brain",
+    title: "3. Beyin anlam arar",
+    text:
+      "Zihin sorar: 'Bu benim için ne anlama geliyor? Tehlikeli mi, iyi mi, önemli mi?' Buna psikolojide değerlendirme (appraisal) denir — aynı olay, farklı yorumlarla farklı duygulara yol açabilir.",
+  },
+  {
+    stage: "emotion",
+    title: "4. Duygu netleşir",
+    text:
+      "Beden tepkisi + yorum bir araya gelince, tanıdığın bir duygu ortaya çıkar: korku, sevinç, öfke... Duyguya isim verebilmek, onu düzenlemenin ilk adımıdır.",
+  },
+  {
+    stage: "action",
+    title: "5. Bir şey yapma isteği doğar",
+    text:
+      "Her duygu bir 'eylem eğilimi' taşır — kaçma, yaklaşma, savunma, paylaşma isteği gibi. Bu isteği fark etmek, ona otomatik değil bilinçli karşılık vermeni sağlar.",
+  },
+];
+
+export default function Learn() {
+  return (
+    <div className="page">
+      <Head>
+        <title>Anima — Duygular nasıl oluşur?</title>
+      </Head>
+
+      <h1 style={{ fontSize: 24, marginBottom: 6 }}>Duygular nasıl oluşur?</h1>
+      <p style={{ color: "var(--ink-soft)", fontSize: 14, marginBottom: 24, lineHeight: 1.55 }}>
+        Duygu psikolojisinde kabul gören modellere (değerlendirme kuramı — Lazarus;
+        temel duygular — Ekman) dayanan, sadeleştirilmiş bir anlatım.
+      </p>
+
+      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        {STAGES.map((s, i) => (
+          <div
+            key={s.stage}
+            className="card fade-up"
+            style={{ padding: "20px 18px", animationDelay: `${i * 0.08}s` }}
+          >
+            <EmotionFigure stage={s.stage} color="#E85D5D" />
+            <h2 style={{ fontSize: 16.5, marginTop: 10, textAlign: "center" }}>{s.title}</h2>
+            <p style={{ fontSize: 13.5, marginTop: 8, lineHeight: 1.6, color: "var(--ink)" }}>{s.text}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="card" style={{ marginTop: 20, padding: 18, background: "#F4EEE2" }}>
+        <h2 style={{ fontSize: 15 }}>Neden önemli?</h2>
+        <p style={{ fontSize: 13.5, marginTop: 8, lineHeight: 1.6 }}>
+          Duygu, karşı koyman gereken bir şey değil — sana bilgi getiren bir sinyal.
+          Onu adlandırıp anlayabildiğinde, ona nasıl karşılık vereceğine dair daha
+          fazla seçeneğin olur. Bu uygulamadaki çark ve öneriler tam olarak
+          bunun için var.
+        </p>
+      </div>
+
+      <BottomNav />
+    </div>
+  );
+}
